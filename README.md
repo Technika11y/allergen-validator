@@ -21,7 +21,7 @@ PYTHONPATH=src python3 -m allergen.cli examples/dish.json
 
 ## Status — read this first
 
-**Pre-alpha (`v0.1.0a0`). Honest state of the code:**
+**Pre-alpha (`v0.2.0a0`). Honest state of the code:**
 
 | Capability | State |
 |---|---|
@@ -29,7 +29,9 @@ PYTHONPATH=src python3 -m allergen.cli examples/dish.json
 | Multi-allergen ingredients (e.g. soy sauce → soybeans + wheat) | ✅ works, tested |
 | Warn on declared labels not in the regime's official list | ✅ works, tested |
 | Warn on unknown ingredients (can't verify → manual review) | ✅ works, tested |
+| **Fails closed on shape**: a string where a list belongs (`"ingredients": "peanut"`), non-string entries, or an unknown regime → refused, exit 2 — never a quiet pass | ✅ works, tested |
 | Precautionary labelling (PAL): flag facility cross-contact with no "may contain" advisory | ✅ works, tested |
+| **SARIF 2.1.0 output** (`--sarif`) for GitHub code scanning — allergen errors become alerts on the dish file | ✅ works, tested |
 | US Big-9 regime | ✅ works, tested |
 | EU FIC regime | ⚠️ partial — only the `wheat→gluten`, `shellfish→crustaceans` bridges; extend before EU use |
 | Ingredient knowledge base | ⚠️ small starter map — extend for production |
@@ -63,7 +65,8 @@ PYTHONPATH=src python -m allergen.cli examples/dish.json
 - [x] "May contain" / cross-contact (facility PAL) modelling — basic
 - [ ] Cross-contact via shared-equipment graphs + fuzzy compound-ingredient matching
 - [ ] Ingest recipes from POS/menu formats (pairs with `menu-a11y-engine`)
-- [ ] SARIF output + the shared Technika11y CI gate
+- [x] SARIF output
+- [ ] The shared Technika11y CI gate
 
 ## License
 

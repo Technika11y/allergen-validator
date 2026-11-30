@@ -31,7 +31,25 @@ def derive_allergens(ingredients):
     return found, unknown
 
 
+LIST_FIELDS = ("ingredients", "declared_allergens", "facility_allergens", "may_contain")
+
+
+def check_shape(dish):
+    """Raise ValueError unless the dish is well-formed. Fail closed on shape: a string where a list
+    belongs ("ingredients": "peanut") would be read one letter at a time, every letter would be an
+    unknown ingredient, and the undeclared peanut would never be found."""
+    if not isinstance(dish, dict):
+        raise ValueError("dish must be a JSON object")
+    for key in LIST_FIELDS:
+        value = dish.get(key, [])
+        if not isinstance(value, list) or not all(isinstance(x, str) for x in value):
+            raise ValueError(f'"{key}" must be a list of strings, got {value!r}')
+    if dish.get("regime", "US") not in ("US", "EU"):
+        raise ValueError(f'"regime" must be "US" or "EU", got {dish.get("regime")!r}')
+
+
 def validate(dish):
+    check_shape(dish)
     regime = dish.get("regime", "US")
     regime_allergens = _regime_set(regime)
     declared = {str(a).strip().lower() for a in dish.get("declared_allergens", [])}
